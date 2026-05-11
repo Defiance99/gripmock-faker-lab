@@ -1,0 +1,14 @@
+services:
+  gripmock:
+    image: bavix/gripmock:3.10.0
+    container_name: gripmock-faker-lab
+    ports:
+      - "4770:4770" # gRPC
+      - "4771:4771" # HTTP admin
+    volumes:
+      - ./proto:/proto:ro
+      - ./stubs:/stubs:ro
+    command:
+      - --stub=/stubs
+      - --imports=/proto
+      - /proto/debug/faker.proto

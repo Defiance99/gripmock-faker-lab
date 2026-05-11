@@ -1,0 +1,68 @@
+- service: debug.FakerService
+  method: Probe
+  priority: 10
+  input:
+    matches:
+      id: ".*"
+  output:
+    data:
+      data:
+        request_id: "{{.Request.id}}"
+
+        # Known documented keys.
+        text_word: "{{faker.Text.Word}}"
+        person_name: "{{faker.Person.Name}}"
+        contact_email: "{{faker.Contact.Email}}"
+        geo_country: "{{faker.Geo.Country}}"
+        identity_uuid: "{{faker.Identity.UUID}}"
+        datetime_date: "{{faker.DateTime.Date}}"
+
+# Candidate checks are isolated by request id so unsupported keys
+# fail only targeted calls, not the default probe flow.
+- service: debug.FakerService
+  method: Probe
+  priority: 200
+  input:
+    equals:
+      id: "candidate:rand_int"
+  output:
+    data:
+      data:
+        request_id: "{{.Request.id}}"
+        rand_int_0_9999: "{{randInt 0 9999}}"
+
+- service: debug.FakerService
+  method: Probe
+  priority: 200
+  input:
+    equals:
+      id: "candidate:rand_bool"
+  output:
+    data:
+      data:
+        request_id: "{{.Request.id}}"
+        rand_bool: "{{randBool}}"
+
+- service: debug.FakerService
+  method: Probe
+  priority: 200
+  input:
+    equals:
+      id: "candidate:lorem_word"
+  output:
+    data:
+      data:
+        request_id: "{{.Request.id}}"
+        lorem_word: "{{faker.Lorem.Word}}"
+
+- service: debug.FakerService
+  method: Probe
+  priority: 200
+  input:
+    equals:
+      id: "candidate:misc_bool"
+  output:
+    data:
+      data:
+        request_id: "{{.Request.id}}"
+        misc_bool: "{{faker.Misc.Bool}}"

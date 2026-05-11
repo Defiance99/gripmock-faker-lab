@@ -1,0 +1,16 @@
+services:
+  gripmock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gripmock-faker-lab-plugin
+    ports:
+      - "4770:4770"
+      - "4771:4771"
+    volumes:
+      - ./proto:/proto:ro
+      - ./stubs:/stubs:ro
+    command:
+      - --stub=/stubs
+      - --imports=/proto
+      - /proto/debug/faker.proto

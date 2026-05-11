@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package debug;
+
+option go_package = "gripmock-faker-lab/proto/debug;debugpb";
+
+import "google/protobuf/struct.proto";
+
+service FakerService {
+  rpc Probe(ProbeRequest) returns (ProbeResponse);
+}
+
+message ProbeRequest {
+  string id = 1;
+}
+
+message ProbeResponse {
+  google.protobuf.Struct data = 1;
+}
